@@ -84,6 +84,28 @@ class AdminLayoutTest < ActionDispatch::IntegrationTest
     assert_select "h1", count: 0
   end
 
+  test "engine layout renders top-bar page nav buttons at medium size" do
+    html = RecordingStudioWebhooks::Admin::EndpointsController.renderer.render(
+      template: "recording_studio_webhooks/admin/endpoints/index",
+      layout: "recording_studio_webhooks/application",
+      assigns: {
+        providers: [],
+        endpoints: [],
+        selected_provider: nil
+      }
+    )
+    document = Nokogiri::HTML.parse(html)
+    new_button = document.css("a.fp-button").find { |node| node.text.strip == "New" }
+    close_button = document.at_css("a.fp-button[aria-label='Close']")
+
+    assert new_button, "expected a top-bar New button"
+    assert close_button, "expected a top-bar Close button"
+    assert_includes new_button["class"], FlatPack::Button::Component::SIZES.fetch(:md)
+    refute_includes new_button["class"], FlatPack::Button::Component::SIZES.fetch(:sm)
+    assert_includes close_button["class"], FlatPack::Button::Component::ROUND_ICON_ONLY_SIZES.fetch(:md)
+    refute_includes close_button["class"], FlatPack::Button::Component::ROUND_ICON_ONLY_SIZES.fetch(:sm)
+  end
+
   private
 
   def stylesheet_index(name)
