@@ -4,6 +4,8 @@
 
 Top-bar page-nav buttons in the engine layout use Flatpack size `:md` so they match the back and close button.
 
+Dummy lockfile updates clear advisories in brakeman, net-ssh, puma, rack, websocket-driver, and websocket-extensions. Development Ruby is 3.3.14.
+
 ### Upgrade notes
 
 - Bump to `0.12.1`. No action is needed.
