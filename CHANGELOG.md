@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.12.1] - 2026-12-17
+
+Top-bar page-nav buttons in the engine layout use Flatpack size `:md` so they match the back and close button.
+
+Dummy lockfile updates clear advisories in brakeman, image_processing, net-ssh, puma, rack, websocket-driver, and websocket-extensions. Development Ruby is 3.3.14.
+
+### Upgrade notes
+
+- Bump to `0.12.1`. No action is needed.
+
 ## [0.12.0] - 2026-11-19
 
 Development Gemfiles pin Recording Studio `v7.8.0` (`~> 7.8`), flat_pack
@@ -708,6 +718,7 @@ Recording Studio Webhooks now sits on the Recording Studio 4.2 kit.
 - The unrelated template package, sample page table, hooks, services, and
   generic rename workflow.
 
+[0.12.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.10.2...v0.11.0
