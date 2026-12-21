@@ -1,5 +1,6 @@
 <% filters.each do |filter| %>
   <div class="<%= wrapper_class %>">
+    <% component_label = filter.options[:display_label].presence || filter.key.to_s.humanize %>
     <% if filter.type == :date_range %>
       <% effective_preset_key = params[filter.preset_param].presence || filter.value&.preset_key || filter.options[:default] %>
       <% submitted_start = params[filter.start_param].presence %>
@@ -25,17 +26,39 @@
         end_name: filter.end_param,
         start_value: start_value,
         end_value: end_value,
-        label: filter.key.to_s.humanize,
+        label: component_label,
         preset_name: filter.preset_param
       ) %>
     <% else %>
        <% use_raw_option_label = filter.key.to_sym == :action_name || filter.param_key.to_sym == :action_name %>
        <% endpoint_filter = filter.key.to_sym == :endpoint || filter.param_key.to_sym == :endpoint %>
-      <% select_options = Array(filter.options[:values] || filter.options[:options]).map do |value|
-           option_label = value.to_s
-         option_label = option_label.humanize unless use_raw_option_label || endpoint_filter
+      <% filter_definition = defined?(RecordingStudioAdmin::Definitions::FilterDefinition) ? RecordingStudioAdmin::Definitions::FilterDefinition : nil %>
+      <% can_use_choice = filter_definition.respond_to?(:choice_value) && filter_definition.respond_to?(:choice_label) %>
+      <% select_options = Array(filter.options[:values] || filter.options[:options]).map do |entry|
+           if can_use_choice
+             option_value = filter_definition.choice_value(entry)
+             option_label = filter_definition.choice_label(
+               entry,
+               humanize: !(use_raw_option_label || endpoint_filter),
+               blank_label: filter.options[:blank_label]
+             )
+           elsif entry.is_a?(Hash)
+             option_value = entry[:value] || entry["value"]
+             option_label = entry[:label] || entry["label"]
+             option_label = if option_label.present?
+                              option_label.to_s
+                            elsif use_raw_option_label || endpoint_filter
+                              option_value.to_s
+                            else
+                              option_value.to_s.humanize
+                            end
+           else
+             option_value = entry
+             option_label = entry.to_s
+             option_label = option_label.humanize unless use_raw_option_label || endpoint_filter
+           end
            option_label = truncate(option_label, length: 30) if endpoint_filter
-           { label: option_label, value: value }
+           { label: option_label, value: option_value }
          end %>
       <% select_search_options = filter.options.slice(:searchable, :search_mode, :search_param, :search_endpoint).compact %>
       <% if select_options.any? %>
@@ -43,7 +66,7 @@
           name: filter.param_key,
           options: select_options,
           value: filter.value,
-          label: filter.key.to_s.humanize,
+          label: component_label,
           placeholder: "All",
           **select_search_options
         ) %>
@@ -51,8 +74,8 @@
         <%= render FlatPack::SearchInput::Component.new(
           name: filter.param_key,
           value: filter.value,
-          label: filter.key.to_s.humanize,
-          placeholder: filter.key.to_s.humanize
+          label: component_label,
+          placeholder: component_label
         ) %>
       <% end %>
     <% end %>

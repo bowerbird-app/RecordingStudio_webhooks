@@ -242,6 +242,9 @@ and links to Action attempts with `stuck=1`. That filter is the same
 `Metrics::STUCK` rule and skips the default `completed_at` window so
 overdue retries still appear. Provider, endpoint, and action filter menus
 list the current root's current endpoints.
+Select options may be strings or `{ value:, label: }` hashes. Hash labels
+render as given. `action_name` stays raw. Long `endpoint` labels truncate
+at 30 characters. A filter `display_label` is used when present.
 The section lists Webhook traffic, Providers, Endpoints, Actions,
 Action attempts, and Tokens so those screens are enabled when the host
 restricts Admin to named sections. Failed attempts uses
