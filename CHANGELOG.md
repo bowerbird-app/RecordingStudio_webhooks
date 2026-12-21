@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.12.2] - 2026-12-21
+
+Admin select filters accept `{ value:, label: }` option hashes (symbol or string
+keys) so labels such as "All views" and "Per day" render as written. Older
+Admin gems that lack `FilterDefinition.choice_value` / `choice_label` still
+read those keys. `action_name` stays un-humanized. Endpoint labels still
+truncate at 30 characters. The field label uses `display_label` when present.
+
+### Upgrade notes
+
+- Bump to `0.12.2`. No action is needed.
+
 ## [0.12.1] - 2026-12-17
 
 Top-bar page-nav buttons in the engine layout use Flatpack size `:md` so they match the back and close button.
@@ -718,6 +730,7 @@ Recording Studio Webhooks now sits on the Recording Studio 4.2 kit.
 - The unrelated template package, sample page table, hooks, services, and
   generic rename workflow.
 
+[0.12.2]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.11.0...v0.11.1
