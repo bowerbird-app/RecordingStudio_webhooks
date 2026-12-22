@@ -2,6 +2,9 @@
 # Hosts override by defining the same nested keys in their own config/locales.
 en:
   recording_studio:
+    notifications:
+      categories:
+        webhook: "Webhook"
     webhooks:
       flashes:
         endpoint_created: "Endpoint created."

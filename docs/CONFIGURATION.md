@@ -40,9 +40,12 @@ Non-view admin flashes, form errors, and staff notice copy live under
 `recording_studio.webhooks.flashes.*`,
 `recording_studio.webhooks.form_errors.*`, and
 `recording_studio.webhooks.notifications.*` in the gem's `config/locales/en.yml`.
-Lookups go through `RecordingStudioWebhooks::Copy.t` and always pass an English
-`default:`. Hosts override by defining the same nested keys in their own
-`config/locales`. Admin DSL screen titles, subtitles, column headers, and cell
+Staff notice types register with `category: :webhook`. Notification settings
+reads the group label from
+`recording_studio.notifications.categories.webhook` (`Webhook`). Lookups for
+webhook copy go through `RecordingStudioWebhooks::Copy.t` and always pass an
+English `default:`. Hosts override by defining the same nested keys in their
+own `config/locales`. Admin DSL screen titles, subtitles, column headers, and cell
 values stay English string literals (they are captured at class load). Model
 validation messages and raised routing errors stay English too.
 

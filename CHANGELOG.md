@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.1] - 2026-12-22
+
+The three staff webhook notices register with `category: :webhook`. Notification
+settings groups them on a **Webhook** card. The English label is
+`recording_studio.notifications.categories.webhook`.
+
+### Upgrade notes
+
+- Bump to `0.13.1`. No webhook table migration. Mount paths and inbound URLs stay the same.
+- Hosts that override notification category copy can set
+  `recording_studio.notifications.categories.webhook`.
+
 ## [0.13.0] - 2026-12-22
 
 Staff Admin notices fire for a webhook action that fails after retries, for
@@ -752,6 +764,7 @@ Recording Studio Webhooks now sits on the Recording Studio 4.2 kit.
 - The unrelated template package, sample page table, hooks, services, and
   generic rename workflow.
 
+[0.13.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.0...v0.12.1
