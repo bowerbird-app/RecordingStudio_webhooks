@@ -28,7 +28,7 @@ Background action                 # A worker runs your local Ruby code.
 
 ## Install
 
-This engine requires Recording Studio `>= 7.0`, `< 8.0`. Development pins use Recording Studio `v7.8.0` (`~> 7.8`) and flat_pack `v0.2.0` (`~> 0.2`). Add the gem, generate its setup files, and apply its migrations. Hosts MUST also run the Recording Studio 7.4, 7.5, and 7.7 migrations (`add_recording_studio_recordings_root_type_creation_index`, `enforce_recording_studio_recording_root_invariant`, and `replace_recording_studio_recordings_root_index`) if they have not. Copy those from Recording Studio. This gem's dummy does not install them. Hosts moving to flat_pack 0.2 must remove the manual `flat_pack/heroicons` importmap pin and any `flat-pack--icon` controller registration. Hosts on flat_pack 0.1.x still resolve.
+This engine requires Recording Studio `>= 7.0`, `< 8.0`. Development pins use Recording Studio `v7.8.0` (`~> 7.8`) and flat_pack `v0.5.10` (`~> 0.2`). Add the gem, generate its setup files, and apply its migrations. Hosts MUST also run the Recording Studio 7.4, 7.5, and 7.7 migrations (`add_recording_studio_recordings_root_type_creation_index`, `enforce_recording_studio_recording_root_invariant`, and `replace_recording_studio_recordings_root_index`) if they have not. Copy those from Recording Studio. This gem's dummy does not install them. Hosts moving to flat_pack 0.2 must remove the manual `flat_pack/heroicons` importmap pin and any `flat-pack--icon` controller registration. Hosts on flat_pack 0.1.x still resolve.
 
 ```bash
 bundle add recording_studio_webhooks                         # Add the engine to the host application.
@@ -262,7 +262,7 @@ bin/rails recording_studio_webhooks:doctor                   # Check deployment 
 bin/rails recording_studio_webhooks:dispatch_due             # Recover pending attempts after outages or restarts.
 ```
 
-Schedule `dispatch_due` with the host scheduler. The engine does not delete records automatically, so define retention that meets the host's audit and privacy requirements.
+Schedule `dispatch_due` with the host scheduler. The engine does not delete records automatically, so define retention that meets the host's audit and privacy requirements. Stuck-retry Admin notices fire during that recovery pass when Notifications `>= 0.32.0` and Admin `>= 2.34.0` are loaded.
 
 ## Production Checklist
 

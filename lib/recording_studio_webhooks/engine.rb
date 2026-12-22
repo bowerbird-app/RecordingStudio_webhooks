@@ -77,5 +77,9 @@ module RecordingStudioWebhooks
     initializer "recording_studio_webhooks.metrics" do
       config.to_prepare { RecordingStudioWebhooks::Metrics.register! }
     end
+
+    initializer "recording_studio_webhooks.admin_notifications" do
+      config.to_prepare { RecordingStudioWebhooks::AdminNotifications.register! }
+    end
   end
 end

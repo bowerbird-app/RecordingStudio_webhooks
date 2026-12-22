@@ -335,6 +335,14 @@ all four tables, and Sidekiq availability when it is the selected dispatcher.
 Schedule `dispatch_due` to reconcile temporary queue failures and process
 crashes after a attempt is persisted but before it is enqueued.
 
+When `recording_studio_notifications` `>= 0.32.0` and
+`recording_studio_admin` `>= 2.34.0` are loaded, staff on the Admin root get
+in-app notices for a terminal failed action, overdue retries, and an
+`action_unavailable` skip. Notices use `notify_admin` and
+`RecordingStudioAdmin.screen_path`. They omit payloads, headers, tokens, and
+signing secrets. Stuck-retry notices fire during `dispatch_due`. Hosts without
+those gems skip the notices.
+
 See [configuration](docs/CONFIGURATION.md),
 [architecture](docs/ARCHITECTURE.md), [operations](docs/OPERATIONS.md), and
 [security](docs/SECURITY.md) for detail.
@@ -354,9 +362,14 @@ core tag `v7.8.0` (`~> 7.8`; runtime `>= 7.0`, `< 8.0`), Accessible tag `v0.56.0
 (`~> 0.56`; runtime `>= 0.44.0`, `< 1.0`; Accessible `v0.56.0` itself requires
 Recording Studio `>= 7.7.0`, `< 8.0`), Root Switchable tag `v0.16.1` (`~> 0.16`),
 Metrics tag `v0.10.0` (`~> 0.10`; runtime `>= 0.7.2`, `< 1.0`), Flatpack tag
-`v0.2.0` (`~> 0.2`; runtime `>= 0.1.341`), Admin tag `v2.19.1` (`~> 2.19`),
+`v0.5.10` (`~> 0.2`; runtime `>= 0.1.341`), Admin tag `v2.34.0` (`~> 2.34`),
+Notifications tag `v0.32.0` (`~> 0.32`), Orderable tag `v0.12.4` (`~> 0.12`),
+API tag `v1.21.2` (`~> 1.21`), Moveable tag `v6.1.0` (`~> 6.1`, `require: false`),
+Icons tag `v0.5.0` (`~> 0.5`, `require: false`),
 Cache tag `v0.8.0` (`~> 0.8`), Logs tag `v0.8.2` (`~> 0.8`, `require: false`),
 and Trashable tag `v1.2.3` (`~> 1.2`, `require: false`).
+Admin and Notifications stay optional at runtime. Hosts that want staff notices
+need Notifications `>= 0.32.0` and Admin `>= 2.34.0`.
 Hosts moving to flat_pack 0.2 remove the manual `flat_pack/heroicons` importmap
 pin and any `flat-pack--icon` controller registration. The dummy importmap does
 not pin heroicons.
