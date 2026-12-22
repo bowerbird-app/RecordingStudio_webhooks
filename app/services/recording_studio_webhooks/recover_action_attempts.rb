@@ -14,6 +14,7 @@ module RecordingStudioWebhooks
     end
 
     def call
+      AdminNotifications.stuck_retries!(now: now)
       recover_stale_queues
       recover_stale_executions
       ActionAttempt.due(now).order(:created_at).limit(batch_size).map do |attempt|
@@ -37,7 +38,8 @@ module RecordingStudioWebhooks
         .where(status: "running")
         .where(ActionAttempt.arel_table[:started_at].lteq(now - STALE_RUNNING_AFTER))
         .order(:started_at).limit(batch_size).find_each do |attempt|
-          attempt.fail_and_schedule_retry!(at: now)
+          outcome = attempt.fail_and_schedule_retry!(at: now)
+          AdminNotifications.action_failed!(attempt, now: now) if outcome == :failed
         end
     end
   end

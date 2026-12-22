@@ -20,6 +20,7 @@ module RecordingStudioWebhooks
       action = RecordingStudioWebhooks.configuration.actions.fetch(attempt.action_name)
       unless action && action.fingerprint == attempt.action_snapshot.fetch("fingerprint")
         attempt.skip!("action_unavailable")
+        AdminNotifications.action_unavailable!(attempt)
         dispatch_next_sequential(attempt.inbound_event)
         return Result.new(status: 200, code: "action_unavailable", record: attempt)
       end
@@ -33,6 +34,7 @@ module RecordingStudioWebhooks
 
       outcome = attempt.fail_and_schedule_retry!
       DispatchActionAttempt.call(attempt.id, wait_until: attempt.next_attempt_at) if outcome == :retry
+      AdminNotifications.action_failed!(attempt) if outcome == :failed
       dispatch_next_sequential(attempt.inbound_event) if outcome == :failed
       Result.new(
         status: outcome == :retry ? 202 : 500,

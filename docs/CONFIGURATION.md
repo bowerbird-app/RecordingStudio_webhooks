@@ -36,9 +36,10 @@ or `false`. Any other value raises `ArgumentError`.
 
 ## Copy and locales
 
-Non-view admin flashes and form errors live under
-`recording_studio.webhooks.flashes.*` and
-`recording_studio.webhooks.form_errors.*` in the gem's `config/locales/en.yml`.
+Non-view admin flashes, form errors, and staff notice copy live under
+`recording_studio.webhooks.flashes.*`,
+`recording_studio.webhooks.form_errors.*`, and
+`recording_studio.webhooks.notifications.*` in the gem's `config/locales/en.yml`.
 Lookups go through `RecordingStudioWebhooks::Copy.t` and always pass an English
 `default:`. Hosts override by defining the same nested keys in their own
 `config/locales`. Admin DSL screen titles, subtitles, column headers, and cell

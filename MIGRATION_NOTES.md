@@ -5,6 +5,20 @@ This engine requires Recording Studio `>= 7.0`, `< 8.0`, Accessible
 Development Gemfiles pin Recording Studio `v7.8.0`. Accessible `v0.56.0`
 requires Recording Studio `>= 7.7.0`, `< 8.0`.
 
+## 0.13.0
+
+No webhook table migration. Mount paths and inbound URLs stay the same.
+
+Optional staff notices need `recording_studio_notifications` `>= 0.32.0` and
+`recording_studio_admin` `>= 2.34.0`. Schedule `dispatch_due` so overdue
+retries can notify. Hosts without those gems skip the notices.
+
+Development pins: core `v7.8.0` (`~> 7.8`), flat_pack `v0.5.10` (`~> 0.2`),
+Accessible `v0.56.0`, Admin `v2.34.0`, Notifications `v0.32.0`, Orderable
+`v0.12.4`, API `v1.21.2`, Moveable `v6.1.0`, Icons `v0.5.0`, Metrics
+`v0.10.0`, Logs `v0.8.2`, Trashable `v1.2.3`, Cache `v0.8.0`. Root Switchable
+is `v0.16.1`.
+
 ## 0.12.0
 
 No webhook table migration.

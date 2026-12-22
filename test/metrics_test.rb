@@ -63,6 +63,6 @@ class MetricsTest < Minitest::Test
   end
 
   def test_version_pin
-    assert_equal "0.12.2", RecordingStudioWebhooks::VERSION
+    assert_equal "0.13.0", RecordingStudioWebhooks::VERSION
   end
 end

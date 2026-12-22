@@ -199,7 +199,12 @@ class WebhookMetricsTest < ActiveSupport::TestCase
   end
 
   test "execute handler is unauthorized when access denies" do
-    error = assert_raises(RecordingStudioMetrics::Errors::AuthorizationError) do
+    expected = if defined?(RecordingStudioApi::AuthorizationError)
+      RecordingStudioApi::AuthorizationError
+    else
+      RecordingStudioMetrics::Errors::AuthorizationError
+    end
+    error = assert_raises(expected) do
       RecordingStudioMetrics::Api::ExecuteHandler.call(build_api_context(@outsider))
     end
 

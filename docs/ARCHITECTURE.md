@@ -4,6 +4,11 @@ The engine has one direction of travel: provider request → authenticated intak
 → immutable event and attempt records → local action execution. It has no outgoing
 HTTP delivery client.
 
+Action attempts stay in the engine tables. Staff notices are optional. When
+Notifications and Admin are loaded, terminal failures, overdue retries, and
+`action_unavailable` skips call `notify_admin`. Notice rows live in the
+Notifications tables, not in a new webhook recordable.
+
 ## Stable ownership
 
 Each endpoint belongs to a `RecordingStudio::Recording`. The recording ID,

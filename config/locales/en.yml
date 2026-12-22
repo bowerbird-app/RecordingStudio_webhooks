@@ -15,3 +15,22 @@ en:
         token_could_not_be_issued: "The token could not be issued."
         provide_json_payload: "Provide a JSON payload and a valid event type."
         json_object: "%{label} must be a JSON object."
+      notifications:
+        action_failed:
+          label: "Failed webhook action"
+          description: "A webhook action stopped after its retries."
+          title: "Webhook action failed"
+          body: "%{action_name} stopped after its retries."
+          trigger: "When a webhook action fails after retries"
+        stuck_retries:
+          label: "Stuck webhook retries"
+          description: "Webhook retries are overdue."
+          title: "Stuck webhook retries"
+          body: "%{stuck_count} webhook retries are overdue."
+          trigger: "When webhook retries stay overdue"
+        action_unavailable:
+          label: "Unavailable webhook action"
+          description: "A webhook action was skipped because it is missing or changed."
+          title: "Webhook action unavailable"
+          body: "%{action_name} was skipped because the action is missing or changed."
+          trigger: "When a webhook action is missing or changed"

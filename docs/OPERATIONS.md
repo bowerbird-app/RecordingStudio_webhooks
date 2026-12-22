@@ -31,6 +31,12 @@ Schedule `dispatch_due` through the host scheduler. It reconciles attempts left
 pending after a process crash, retries temporary dispatcher outages, and
 requeues stale queue claims without exposing event data.
 
+When Notifications `>= 0.32.0` and Admin `>= 2.34.0` are present, `dispatch_due`
+also sends one Admin notice if any retry is overdue by at least 300 seconds.
+The notice links to Action attempts with `stuck=1`. Repeated ticks in the same
+15-minute UTC window share one `idempotency_key`. A missing AdminRoot, a
+missing Notifications gem, or a delivery error leaves recovery running.
+
 ## Retention
 
 The engine does not delete endpoint, event, or attempt records automatically.

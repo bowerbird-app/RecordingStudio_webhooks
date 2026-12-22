@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.13.0] - 2026-12-22
+
+Staff Admin notices fire for a webhook action that fails after retries, for
+retries overdue by at least 300 seconds, and for an `action_unavailable` skip.
+Each notice uses `RecordingStudioNotifications.notify_admin` and links with
+`RecordingStudioAdmin.screen_path`. Transient retries, `action_disabled` skips,
+and recovered `dispatch_unavailable` claims stay silent. Hosts without
+Notifications or Admin keep a no-op. Delivery errors are logged and do not
+change attempt state.
+
+Development Gemfiles pin Admin `v2.34.0` (`~> 2.34`), Notifications `v0.32.0`
+(`~> 0.32`), and Flatpack `v0.5.10`. Admin 2.34 also needs Orderable `v0.12.4`.
+Notifications 0.32 needs API `v1.21.2`, Moveable `v6.1.0`, and Icons `v0.5.0`.
+Lockfiles move `action_text-trix` to `2.1.21` and `crass` to `1.0.10`.
+
+### Upgrade notes
+
+- Bump to `0.13.0`. No webhook table migration. Mount paths and inbound URLs stay the same.
+- Optional: add `recording_studio_notifications` `>= 0.32.0` and `recording_studio_admin` `>= 2.34.0`.
+- Schedule `dispatch_due`. Stuck-retry notices fire during that recovery pass.
+- Hosts without Notifications or Admin skip the notices.
+
 ## [0.12.2] - 2026-12-21
 
 Admin select filters accept `{ value:, label: }` option hashes (symbol or string
@@ -730,6 +752,7 @@ Recording Studio Webhooks now sits on the Recording Studio 4.2 kit.
 - The unrelated template package, sample page table, hooks, services, and
   generic rename workflow.
 
+[0.13.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.11.1...v0.12.0
