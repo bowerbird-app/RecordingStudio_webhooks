@@ -339,9 +339,10 @@ When `recording_studio_notifications` `>= 0.32.0` and
 `recording_studio_admin` `>= 2.34.0` are loaded, staff on the Admin root get
 in-app notices for a terminal failed action, overdue retries, and an
 `action_unavailable` skip. Notices use `notify_admin` and
-`RecordingStudioAdmin.screen_path`. They omit payloads, headers, tokens, and
-signing secrets. Stuck-retry notices fire during `dispatch_due`. Hosts without
-those gems skip the notices.
+`RecordingStudioAdmin.screen_path`. Settings groups those three types under
+**Webhook**. They omit payloads, headers, tokens, and signing secrets.
+Stuck-retry notices fire during `dispatch_due`. Hosts without those gems skip
+the notices.
 
 See [configuration](docs/CONFIGURATION.md),
 [architecture](docs/ARCHITECTURE.md), [operations](docs/OPERATIONS.md), and

@@ -213,6 +213,25 @@ class AdminNotificationsTest < ActionDispatch::IntegrationTest
     refute_includes type.sample_params.to_s, "secret"
   end
 
+  test "registered types group under the Webhook category" do
+    keys = [
+      RecordingStudioWebhooks::AdminNotifications::ACTION_FAILED,
+      RecordingStudioWebhooks::AdminNotifications::STUCK_RETRIES,
+      RecordingStudioWebhooks::AdminNotifications::ACTION_UNAVAILABLE
+    ]
+
+    keys.each do |key|
+      type = RecordingStudioNotifications.notification_types[key]
+      assert_equal :webhook, type.category
+      assert_equal :admin, type.audience
+      label = RecordingStudioNotifications::Copy.t(
+        "categories.#{type.category}",
+        default: type.category.to_s.titleize
+      )
+      assert_equal "Webhook", label
+    end
+  end
+
   class BrokenHandler
     def initialize(_context); end
   end

@@ -139,7 +139,7 @@ GIT
 PATH
   remote: .
   specs:
-    recording_studio_webhooks (0.13.0)
+    recording_studio_webhooks (0.13.1)
       flat_pack (>= 0.1.341)
       rails (~> 8.1.0)
       recording_studio (>= 7.0, < 8.0)
@@ -532,7 +532,7 @@ CHECKSUMS
   recording_studio_notifications (0.32.0)
   recording_studio_orderable (0.12.4)
   recording_studio_trashable (1.2.3)
-  recording_studio_webhooks (0.13.0)
+  recording_studio_webhooks (0.13.1)
   redis (5.4.1) sha256=b5e675b57ad22b15c9bcc765d5ac26f60b675408af916d31527af9bd5a81faae
   redis-client (0.31.0) sha256=6820cb2a21e6795a823141f50fd25e655de2b8dc8ff833b43509a27b0263fd75
   regexp_parser (2.11.3) sha256=ca13f381a173b7a93450e53459075c9b76a10433caadcb2f1180f2c741fc55a4

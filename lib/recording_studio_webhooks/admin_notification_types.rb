@@ -35,6 +35,7 @@ module RecordingStudioWebhooks
         **definition,
         audience: :admin,
         scope: :root,
+        category: :webhook,
         default_channels: [:in_app],
         available_channels: [:in_app]
       )

@@ -5,6 +5,14 @@ This engine requires Recording Studio `>= 7.0`, `< 8.0`, Accessible
 Development Gemfiles pin Recording Studio `v7.8.0`. Accessible `v0.56.0`
 requires Recording Studio `>= 7.7.0`, `< 8.0`.
 
+## 0.13.1
+
+No webhook table migration. Mount paths and inbound URLs stay the same.
+
+Staff webhook notices use `category: :webhook`. Settings groups them under
+**Webhook**. Override the label with
+`recording_studio.notifications.categories.webhook` if needed.
+
 ## 0.13.0
 
 No webhook table migration. Mount paths and inbound URLs stay the same.

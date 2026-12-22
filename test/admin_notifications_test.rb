@@ -18,6 +18,9 @@ class AdminNotificationsTest < Minitest::Test
     assert_includes source, "RecordingStudioNotifications.notify_admin"
     assert_includes types, "audience: :admin"
     assert_includes types, "scope: :root"
+    assert_includes types, "category: :webhook"
+    locales = File.read(File.expand_path("../config/locales/en.yml", __dir__))
+    assert_includes locales, "webhook: \"Webhook\""
     assert_includes source, "RecordingStudioAdmin.screen_path"
     assert_includes source, "defined?(RecordingStudioNotifications)"
     assert_includes source, "respond_to?(:notify_admin)"
