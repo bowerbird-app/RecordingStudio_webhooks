@@ -7,6 +7,7 @@ RecordingStudio.configure do |config|
     "Folder",
     "Page",
     "AdminRoot",
+    "AdminHomeWidget",
     "RecordingStudioWebhooks::Endpoint",
     "RecordingStudioWebhooks::EndpointToken"
   ]

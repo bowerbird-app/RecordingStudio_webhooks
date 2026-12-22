@@ -57,8 +57,12 @@ class CursorInstallTest < Minitest::Test
   end
 
   ECOSYSTEM_TAGS = {
-    "Gemfile" => %w[v7.8.0 v0.2.0 v0.56.0 v2.19.1 v0.10.0 v1.2.3 v0.8.2],
-    "test/dummy/Gemfile" => %w[v7.8.0 v0.2.0 v0.56.0 v2.19.1 v0.10.0 v1.2.3 v0.8.2 v0.8.0 v0.16.1]
+    "Gemfile" => %w[
+      v7.8.0 v0.5.10 v0.56.0 v2.34.0 v0.32.0 v0.10.0 v1.2.3 v0.8.2 v0.12.4 v1.21.2 v6.1.0 v0.5.0
+    ],
+    "test/dummy/Gemfile" => %w[
+      v7.8.0 v0.5.10 v0.56.0 v2.34.0 v0.32.0 v0.10.0 v1.2.3 v0.8.2 v0.8.0 v0.16.1 v0.12.4 v1.21.2 v6.1.0 v0.5.0
+    ]
   }.freeze
 
   def test_gemfiles_pin_ecosystem_release_tags
