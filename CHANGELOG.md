@@ -13,6 +13,7 @@ change attempt state.
 Development Gemfiles pin Admin `v2.34.0` (`~> 2.34`), Notifications `v0.32.0`
 (`~> 0.32`), and Flatpack `v0.5.10`. Admin 2.34 also needs Orderable `v0.12.4`.
 Notifications 0.32 needs API `v1.21.2`, Moveable `v6.1.0`, and Icons `v0.5.0`.
+Lockfiles move `action_text-trix` to `2.1.21` and `crass` to `1.0.10`.
 
 ### Upgrade notes
 
