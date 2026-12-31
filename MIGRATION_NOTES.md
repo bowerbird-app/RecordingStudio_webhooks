@@ -2,8 +2,18 @@
 
 This engine requires Recording Studio `>= 7.0`, `< 8.0`, Accessible
 `>= 0.44.0`, `< 1.0`, Metrics `>= 0.7.2`, `< 1.0`, and Flatpack `>= 0.1.341`.
-Development Gemfiles pin Recording Studio `v7.8.0`. Accessible `v0.56.0`
+Development Gemfiles pin Recording Studio `v7.17.0`. Accessible `v0.71.0`
 requires Recording Studio `>= 7.7.0`, `< 8.0`.
+
+## 0.14.0
+
+No webhook table migration. Mount paths and inbound URLs stay the same.
+
+Development pins: core `v7.17.0` (`~> 7.17`), flat_pack `v0.5.42` (`~> 0.5`),
+Accessible `v0.71.0`, Admin `v2.34.1`, Notifications `v0.32.2`, Orderable
+`v0.12.4`, API `v1.33.0`, Moveable `v6.1.1`, Icons `v0.6.0`, Metrics
+`v0.12.0`, Logs `v0.9.0`, Trashable `v1.3.4`, Cache `v0.11.0`. Root Switchable
+is `v0.22.1`. Gemspec floors stay unchanged.
 
 ## 0.13.1
 

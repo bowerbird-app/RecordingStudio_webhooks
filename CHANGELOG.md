@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.14.0] - 2026-12-31
+
+Development Gemfiles pin Recording Studio `v7.17.0` (`~> 7.17`), flat_pack
+`v0.5.42` (`~> 0.5`), Accessible `v0.71.0` (`~> 0.71`), Admin `v2.34.1`
+(`~> 2.34`), Notifications `v0.32.2` (`~> 0.32`), Metrics `v0.12.0`
+(`~> 0.12`), Logs `v0.9.0` (`~> 0.9`), Orderable `v0.12.4` (`~> 0.12`),
+Trashable `v1.3.4` (`~> 1.3`), API `v1.33.0` (`~> 1.33`), Moveable `v6.1.1`
+(`~> 6.1`), Icons `v0.6.0` (`~> 0.6`), Cache `v0.11.0` (`~> 0.11`), and
+Root Switchable `v0.22.1` (`~> 0.22`). These are development and dummy pins.
+Runtime gemspec floors stay `recording_studio >= 7.0, < 8.0`,
+`recording_studio_accessible >= 0.44.0, < 1.0`,
+`recording_studio_metrics >= 0.7.2, < 1.0`, and `flat_pack >= 0.1.341`.
+Runtime dependency versions do not change.
+
+Security: lockfile-only dependency updates (nokogiri 1.20.0, rdoc 8.2.0,
+simplecov 1.3.3, websocket-driver 0.9.2, websocket-extensions 0.3.0, bootsnap
+1.27.1, kamal 2.13.0). Dummy `simplecov` pin loosened from exact `0.22.0` to
+`~> 1.3` so the patched 1.3.3 can resolve.
+
+### Upgrade notes
+
+- Bump to `0.14.0`. No webhook table migration. Mount paths and inbound URLs stay the same.
+- Hosts that follow the dummy kit should move the development pins above.
+- Dummy sets Recording Studio API `root_type` to `Workspace`. Hosts that load API `>= 1.26.0` must declare `root_type` on every API.
+- Gemspec ranges stay unchanged. Hosts on earlier 7.x Recording Studio still resolve.
+
 ## [0.13.1] - 2026-12-22
 
 The three staff webhook notices register with `category: :webhook`. Notification
@@ -764,6 +790,7 @@ Recording Studio Webhooks now sits on the Recording Studio 4.2 kit.
 - The unrelated template package, sample page table, hooks, services, and
   generic rename workflow.
 
+[0.14.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.13.1...v0.14.0
 [0.13.1]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/bowerbird-app/RecordingStudio_webhooks/compare/v0.12.1...v0.12.2

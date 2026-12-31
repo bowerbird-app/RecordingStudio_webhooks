@@ -357,18 +357,18 @@ Tests use a no-op dispatcher so CI can run without Redis; development uses
 Sidekiq. Sign in as `admin@admin.com` with password `Password`, then open
 **Webhook endpoints** from Admin webhooks. The demo never sends outbound requests.
 
-The dummy is on the Recording Studio 7.8 kit from `Gemfile` and
+The dummy is on the Recording Studio 7.17 kit from `Gemfile` and
 `test/dummy/Gemfile`. Runtime floors stay in `recording_studio_webhooks.gemspec`:
-core tag `v7.8.0` (`~> 7.8`; runtime `>= 7.0`, `< 8.0`), Accessible tag `v0.56.0`
-(`~> 0.56`; runtime `>= 0.44.0`, `< 1.0`; Accessible `v0.56.0` itself requires
-Recording Studio `>= 7.7.0`, `< 8.0`), Root Switchable tag `v0.16.1` (`~> 0.16`),
-Metrics tag `v0.10.0` (`~> 0.10`; runtime `>= 0.7.2`, `< 1.0`), Flatpack tag
-`v0.5.10` (`~> 0.2`; runtime `>= 0.1.341`), Admin tag `v2.34.0` (`~> 2.34`),
-Notifications tag `v0.32.0` (`~> 0.32`), Orderable tag `v0.12.4` (`~> 0.12`),
-API tag `v1.21.2` (`~> 1.21`), Moveable tag `v6.1.0` (`~> 6.1`, `require: false`),
-Icons tag `v0.5.0` (`~> 0.5`, `require: false`),
-Cache tag `v0.8.0` (`~> 0.8`), Logs tag `v0.8.2` (`~> 0.8`, `require: false`),
-and Trashable tag `v1.2.3` (`~> 1.2`, `require: false`).
+core tag `v7.17.0` (`~> 7.17`; runtime `>= 7.0`, `< 8.0`), Accessible tag `v0.71.0`
+(`~> 0.71`; runtime `>= 0.44.0`, `< 1.0`; Accessible `v0.71.0` itself requires
+Recording Studio `>= 7.7.0`, `< 8.0`), Root Switchable tag `v0.22.1` (`~> 0.22`),
+Metrics tag `v0.12.0` (`~> 0.12`; runtime `>= 0.7.2`, `< 1.0`), Flatpack tag
+`v0.5.42` (`~> 0.5`; runtime `>= 0.1.341`), Admin tag `v2.34.1` (`~> 2.34`),
+Notifications tag `v0.32.2` (`~> 0.32`), Orderable tag `v0.12.4` (`~> 0.12`),
+API tag `v1.33.0` (`~> 1.33`), Moveable tag `v6.1.1` (`~> 6.1`, `require: false`),
+Icons tag `v0.6.0` (`~> 0.6`, `require: false`),
+Cache tag `v0.11.0` (`~> 0.11`), Logs tag `v0.9.0` (`~> 0.9`, `require: false`),
+and Trashable tag `v1.3.4` (`~> 1.3`, `require: false`).
 Admin and Notifications stay optional at runtime. Hosts that want staff notices
 need Notifications `>= 0.32.0` and Admin `>= 2.34.0`.
 Hosts moving to flat_pack 0.2 remove the manual `flat_pack/heroicons` importmap
